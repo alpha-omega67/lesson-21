@@ -69,3 +69,23 @@ const updateOrders = orders.map((el) => {
 
   return { ...el, totalPrice, totalQuantity }; // Добавление нового объекта в массив
 });
+
+const optOrders = updateOrders.filter((el) => {
+  let buyerOpt = el.products.some((acc) => {
+    return acc.quantity >= 2;
+  });
+  return el.status !== "cancelled" && buyerOpt;
+});
+
+console.log(optOrders);
+
+const loveOrders = optOrders.map((el) => {
+  return {
+    name: el.customer,
+    products: el.products.filter((acc) => {
+      return acc.quantity >= 2;
+    }),
+  };
+});
+
+console.log(loveOrders);
