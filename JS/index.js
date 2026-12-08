@@ -89,3 +89,41 @@ const loveOrders = optOrders.map((el) => {
 });
 
 console.log(loveOrders);
+
+// Задача №2. Система бесплатной доставки
+// Условие: магазин рассчитывает стоимость доставки индивидуально для каждого заказа.
+// Правила:
+// • Алматы — 2 000 ₸.
+
+// • Тараз — 3 000 ₸.
+
+// • Астана — 4 000 ₸.
+
+// • При заказе от 250 000 ₸ доставка бесплатная.
+
+// • Отменённые заказы не доставляются.
+
+// Необходимо добавить свойства deliveryPrice, deliveryStatus и finalPrice.
+
+const finalOrders = updateOrders.map((el) => {
+  let deliveryPrice = 0;
+  let deliveryStatus = "Доставка доступна";
+
+  if (el.status === "cancelled") {
+    deliveryStatus = "Доставка отменена";
+  } else if (el.totalPrice >= 250000) {
+    deliveryStatus = "Бесплатная доставка";
+  } else if (el.city === "Алматы") {
+    deliveryPrice = 2000;
+  } else if (el.city === "Тараз") {
+    deliveryPrice = 3000;
+  } else if (el.city === "Астана") {
+    deliveryPrice = 4000;
+  }
+
+  const finalPrice = el.totalPrice + deliveryPrice;
+
+  return { ...el, deliveryPrice, deliveryStatus, finalPrice };
+});
+
+console.table(finalOrders);
